@@ -97,7 +97,6 @@ export function Programs({ limit, shuffle, showFilters }: ProgramsProps) {
       image:
         "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
       cost: "$50/month",
-      link: "https://api.leadconnectorhq.com/widget/form/U0lkqUnMQLvXeKGojEm4",
     },
     {
       title: "Pearls of the Quran – A Sisters' Tafsir Circle",
