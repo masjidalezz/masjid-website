@@ -6,6 +6,7 @@ import EventCalendar from "@/pages/EventCalendar";
 import Programs from "@/pages/Programs";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import DragonsDen from "@/pages/DragonsDen";
 
 const DONATE_REDIRECT_URL = "https://app.irm.io/masjidalezz.com/help_masjidalezz_stay_open";
 const FUNDRAISER_REDIRECT_URL = "https://app.irm.io/masjidalezz.com/buildersdinnerfundraising";
@@ -40,6 +41,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/donate" element={<DonateRedirect />} />
       <Route path="/fundraiser" element={<FundraiserRedirect />} />
       <Route path="/fundraise" element={<FundraiserRedirect />} />
+      <Route path="/pitch" element={<DragonsDen />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
