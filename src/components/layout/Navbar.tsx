@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,19 +14,38 @@ import {
   HeartHandshake,
   MessageCircle as WhatsApp,
   Instagram,
+  Lightbulb,
 } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { motion, AnimatePresence } from "framer-motion";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
+type NavigationItem = {
+  path: string;
+  label: string;
+  icon: ReactNode;
+  /** Item is hidden from the nav from this date onward. */
+  expiresAt?: Date;
+};
+
 // Define navigation items
-const navigationItems = [
+const allNavigationItems: NavigationItem[] = [
   { path: "/", label: "Home", icon: <Home size={18} /> },
+  {
+    path: "/pitch",
+    label: "Dragon's Den",
+    icon: <Lightbulb size={18} />,
+    expiresAt: new Date("2027-01-03T23:59:59-05:00"), // Expires after 2027 Jan 3 EST (UTC-5)
+  },
   { path: "/about", label: "About", icon: <Info size={18} /> },
   { path: "/programs", label: "Programs", icon: <Users size={18} /> },
   { path: "/calendar", label: "Calendar", icon: <Calendar size={18} /> },
   { path: "/contact", label: "Contact", icon: <Phone size={18} /> },
 ];
+const now = new Date();
+const navigationItems = allNavigationItems.filter(
+  (item) => !item.expiresAt || item.expiresAt > now,
+);
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
