@@ -11,6 +11,10 @@ Static React 18 + TypeScript + Vite SPA, styled with Tailwind. There is no backe
 
 There are no tests or linter. Pushing to `main` deploys to production (GitHub Pages).
 
+## Design
+
+When using `frontend-design`, keep the existing brand (plum primary, amber accents, serif headings) unless asked for a redesign.
+
 ## Conventions
 
 - Import from `src/` with `@/`.
