@@ -3,3 +3,6 @@ export const SITE_URL =
 
 export const LAUNCHGOOD_DONATE_URL =
   "https://www.launchgood.com/support_masjidalezz";
+
+export const WHATSAPP_GROUP_REGISTRATION_FORM_URL =
+  "https://forms.cloud.microsoft/r/QwnbyWM9tH?origin=lprLink";
