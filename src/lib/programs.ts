@@ -17,6 +17,7 @@ export interface Program {
   pinned: boolean;
   /** False for drafts, which are only shown in preview mode */
   approved: boolean;
+  approvedBy: string;
 }
 
 export interface SheetIssue {
@@ -112,7 +113,7 @@ export function parseProgramsCsv(
   const missingColumns = REQUIRED_COLUMNS.filter((c) => indexOf(c) === -1);
   if (missingColumns.length > 0) {
     throw new SheetFormatError(
-      `Missing columns: ${missingColumns.map((c) => COLUMNS[c]).join(", ")}`,
+      `Missing columns: ${missingColumns.map((c) => COLUMNS[c]).join(", ")}.`,
     );
   }
 
@@ -180,6 +181,7 @@ export function parseProgramsCsv(
       // "TRUE" is what a ticked Google Sheets checkbox exports as
       pinned: ["yes", "true"].includes(get("pinned").toLowerCase()),
       approved: get("approvedBy") !== "",
+      approvedBy: get("approvedBy"),
     });
   });
 

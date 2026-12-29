@@ -21,6 +21,7 @@ export function useProgramsSheet() {
     const load = async () => {
       setState({ status: "loading" });
       try {
+        console.log("Loading programs sheet from", PROGRAMS_CSV_URL);
         const response = await fetch(PROGRAMS_CSV_URL, {
           cache: "no-store",
           signal: controller.signal,
