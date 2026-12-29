@@ -1,10 +1,9 @@
+import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import {
   Menu,
   X,
-  ChevronUp,
   ChevronRight,
   Home,
   Calendar,
@@ -12,12 +11,12 @@ import {
   Info,
   Phone,
   HeartHandshake,
-  MessageCircle as WhatsApp,
-  Instagram,
   Lightbulb,
 } from "lucide-react";
+
 import logo from "@/assets/logo.png";
-import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { WHATSAPP_GROUP_REGISTRATION_FORM_URL } from '@/config'
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 type NavigationItem = {
@@ -109,7 +108,7 @@ export function Navbar() {
               <HeartHandshake className="mr-1.5 h-4 w-4" /> Donate
             </Link>
             <a
-              href="https://chat.whatsapp.com/HHiV2OETRQc23xkpo2Mx7V"
+              href={WHATSAPP_GROUP_REGISTRATION_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md transition-colors"
@@ -173,7 +172,7 @@ export function Navbar() {
               <HeartHandshake className="mr-2 h-4 w-4" /> Donate
             </Link>
             <a
-              href="https://forms.cloud.microsoft/r/QwnbyWM9tH?origin=lprLink"
+              href={WHATSAPP_GROUP_REGISTRATION_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center w-10 h-10 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md transition-colors"
