@@ -16,7 +16,7 @@ Community website for Masjid Al-Ezz. React SPA deployed as a static site.
 ```
 src/
   Router.tsx              # All route definitions
-  config.ts               # SITE_URL, LAUNCHGOOD_DONATE_URL
+  config.ts               # SITE_URL, LAUNCHGOOD_DONATE_URL, PROGRAMS_CSV_URL
   pages/                  # One file per route
     Home.tsx
     About.tsx
@@ -52,7 +52,7 @@ src/
 |------|------|-------|
 | `/` | Home | Hero, prayer times, events, gallery, programs, donate |
 | `/about` | About | Mission, values, 2 Shuyukh bios |
-| `/programs` | Programs | All 8 programs with registration links |
+| `/programs` | Programs | All approved programs; `?preview=1` adds drafts |
 | `/calendar` | EventCalendar | Embedded Outlook calendar iframe |
 | `/contact` | Contact | Address, phone, email, Google Maps iframe |
 | `/donate`, `/fundraiser`, `/fundraise` | — | Redirect to IRM platform |
@@ -75,11 +75,18 @@ Mobile: logo · Donate · WhatsApp · hamburger → animated full-screen overlay
 
 ## Programs Data
 
-Hardcoded in `src/components/home/Programs.tsx`. Each program has: `title`, `audience` (`youth` | `brothers` | `sisters` | `family`), `description`, `schedule`, `time`, `cost`, `image`, optional `link`.
+Programs come from a Google Sheet published to the web as CSV, one row per program/event. The site fetches it in the browser on each page load, so content changes need no deploy.
 
-Current programs (9): Sahaba Stories, Youth Qur'an Class, Beginner's Boxing, Sisters Tafsir, Brothers Ilm & Chill, Family Tafsir Night, Sisters Tajweed & Hifdh, Brothers Tajweed & Hifdh, Weekly Grappling.
+- `src/config.ts` — `PROGRAMS_CSV_URL`; override with `VITE_PROGRAMS_CSV_URL`. Until a sheet is connected it falls back to `public/programs-sample.csv`, which includes `DEMO:` rows.
+- `src/lib/programs.ts` — parses and validates the CSV. Tests in `programs.test.ts` (`npm test`).
+- `src/hooks/useProgramsSheet.ts` — fetches the sheet (loading / error / ready).
+- `src/components/home/Programs.tsx` — filters, pinning and layout; `ProgramCard.tsx` renders a card.
 
-The `Programs` component accepts `showFilters` (used on the `/programs` page) to render an icon-toggle filter dropdown that filters by `audience` and by cost (Free / Paid, where only `cost === "Free"` counts as free).
+Columns (matched by name, any order): `Approved by`, `Title`, `Audience` (`youth` | `brothers` | `sisters` | `family`), `Description`, `Schedule`, `Time`, `Cost`, and optional `Image link`, `Registration link`, `Pinned` (`Yes`), `Hide after` (`YYYY-MM-DD`).
+
+- Any text in `Approved by` makes a row public. Blank means draft.
+- `/programs?preview=1` also shows drafts and lists rows with problems. It is not private: the published CSV is public, drafts included.
+- The `showFilters` prop (used on `/programs`) filters by `audience` and by cost (only `Free` counts as free).
 
 ## Conventions
 

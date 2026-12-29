@@ -45,6 +45,15 @@ npm run dev
 
 The app will be available at `http://localhost:5173` (or the port shown in your terminal).
 
+### Connecting the programs sheet
+
+1. Import `public/programs-sample.csv` into a new Google Sheet and delete the `DEMO:` rows.
+2. In Google Sheets, publish the programs tab to the web as CSV, with automatic republishing on.
+3. To try it locally, put `VITE_PROGRAMS_CSV_URL=<the CSV link>` in a `.env` file and restart the dev server.
+4. To use it in production, replace the sample fallback for `PROGRAMS_CSV_URL` in `src/config.ts` with the link.
+
+Open `/programs?preview=1` to see drafts and any problems in the sheet.
+
 ## 📦 Building for Production
 
 To create a production-ready build:
@@ -80,6 +89,7 @@ src/
 - `npm run dev`: Start the development server
 - `npm run build`: Build for production
 - `npm run preview`: Preview the production build locally
+- `npm test`: Run the programs sheet tests
 - `npm run format`: Format code with Prettier
 
 ## 📄 License

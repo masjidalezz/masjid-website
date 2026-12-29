@@ -2,10 +2,14 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Programs } from "@/components/home/Programs";
 
 export default function ProgramsPage() {
+  // Event managers use /programs?preview=1 to check drafts before approval
+  const [searchParams] = useSearchParams();
+  const preview = searchParams.get("preview") === "1";
+
   return (
     <>
       <Navbar />
@@ -30,7 +34,7 @@ export default function ProgramsPage() {
             </p>
           </div>
 
-          <Programs showFilters />
+          <Programs showFilters preview={preview} />
         </div>
       </main>
       <Footer />
