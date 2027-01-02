@@ -18,6 +18,7 @@ import logo from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_GROUP_REGISTRATION_FORM_URL } from '@/config'
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { TempPage } from "@/lib/temp-page";
 
 type NavigationItem = {
   path: string;
@@ -31,10 +32,10 @@ type NavigationItem = {
 const allNavigationItems: NavigationItem[] = [
   { path: "/", label: "Home", icon: <Home size={18} /> },
   {
-    path: "/pitch",
-    label: "Dragon's Den",
+    path: TempPage.pitch.path,
+    label: TempPage.pitch.label,
     icon: <Lightbulb size={18} />,
-    expiresAt: new Date("2027-01-03T23:59:59-05:00"), // Expires after 2027 Jan 3 EST (UTC-5)
+    expiresAt: TempPage.pitch.expiry,
   },
   { path: "/about", label: "About", icon: <Info size={18} /> },
   { path: "/programs", label: "Programs", icon: <Users size={18} /> },
